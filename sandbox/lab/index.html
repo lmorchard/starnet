@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>STARNET // Game Lab & Fixture Workbench</title>
+  <style>
+    :root {
+      --bg: #07070a;
+      --panel: #0d0e15;
+      --border: #1e2230;
+      --cyan: #00e5ff;
+      --green: #00ff66;
+      --amber: #ffb700;
+      --magenta: #ff00aa;
+      --dim: #555c70;
+      --text: #c8d1e0;
+      --font-mono: "JetBrains Mono", "Fira Code", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar: Lab Catalog */
+    #sidebar {
+      flex: 0 0 320px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    #header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0,0,0,0.25);
+    }
+
+    #header h1 {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    #header p {
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    #fixtures-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .category-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--dim);
+      margin-top: 10px;
+      margin-bottom: 4px;
+      padding-left: 6px;
+    }
+
+    .fixture-card {
+      padding: 10px 12px;
+      background: #11131c;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .fixture-card:hover {
+      border-color: var(--cyan);
+      background: #161a26;
+    }
+
+    .fixture-card.active {
+      border-color: var(--green);
+      background: rgba(0, 255, 102, 0.05);
+      border-left: 3px solid var(--green);
+    }
+
+    .fixture-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge.active { background: rgba(0,255,102,0.15); color: var(--green); border: 1px solid var(--green); }
+    .badge.draft { background: rgba(255,183,0,0.15); color: var(--amber); border: 1px solid var(--amber); }
+    .badge.archived { background: rgba(85,92,112,0.15); color: var(--dim); border: 1px solid var(--dim); }
+
+    .fixture-desc {
+      font-size: 11px;
+      color: #8c96ab;
+      line-height: 1.4;
+    }
+
+    #footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--dim);
+      background: #090a0f;
+    }
+
+    /* Main Stage */
+    #stage-container {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #000;
+      position: relative;
+    }
+
+    #stage-toolbar {
+      height: 40px;
+      background: #0b0c12;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+
+    #active-title {
+      font-weight: bold;
+      color: var(--cyan);
+    }
+
+    #stage-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      background: #151824;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    iframe#stage {
+      flex: 1;
+      width: 100%;
+      height: calc(100% - 40px);
+      border: none;
+      background: #07070a;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sidebar">
+    <div id="header">
+      <h1>Starnet // Lab</h1>
+      <p>Mechanics & Set-Piece Workbench</p>
+    </div>
+
+    <div id="fixtures-list"></div>
+
+    <div id="footer">
+      Bottom-up prototype laboratory.<br>
+      Zero-build ES modules.
+    </div>
+  </div>
+
+  <div id="stage-container">
+    <div id="stage-toolbar">
+      <div id="active-title">SELECT A FIXTURE</div>
+      <div id="stage-actions">
+        <a id="btn-popout" class="btn" href="#" target="_blank">↗ Popout Tab</a>
+        <button id="btn-reload" class="btn">↺ Reload</button>
+      </div>
+    </div>
+    <iframe id="stage" src="about:blank"></iframe>
+  </div>
+
+  <script type="module">
+    import { FIXTURES } from './manifest.js';
+
+    const listEl = document.getElementById('fixtures-list');
+    const stage = document.getElementById('stage');
+    const titleEl = document.getElementById('active-title');
+    const popoutBtn = document.getElementById('btn-popout');
+    const reloadBtn = document.getElementById('btn-reload');
+
+    let currentFixture = null;
+
+    function renderList() {
+      const categories = ['core', 'set-pieces', 'visuals', 'legacy'];
+      listEl.innerHTML = '';
+
+      for (const cat of categories) {
+        const catFixtures = FIXTURES.filter(f => f.category === cat);
+        if (catFixtures.length === 0) continue;
+
+        const catLabel = document.createElement('div');
+        catLabel.className = 'category-label';
+        catLabel.textContent = `// ${cat}`;
+        listEl.appendChild(catLabel);
+
+        for (const f of catFixtures) {
+          const card = document.createElement('div');
+          card.className = `fixture-card ${currentFixture?.id === f.id ? 'active' : ''}`;
+          card.innerHTML = `
+            <div class="fixture-title">
+              <span>${f.title}</span>
+              <span class="badge ${f.status}">${f.status}</span>
+            </div>
+            <div class="fixture-desc">${f.description}</div>
+          `;
+          card.onclick = () => selectFixture(f);
+          listEl.appendChild(card);
+        }
+      }
+    }
+
+    function selectFixture(f) {
+      currentFixture = f;
+      renderList();
+
+      titleEl.textContent = f.title;
+      popoutBtn.href = f.path;
+
+      if (f.path === '#') {
+        stage.srcdoc = `
+          <body style="background:#07070a;color:#c8d1e0;font-family:monospace;padding:40px;text-align:center;">
+            <h2 style="color:#ffb700;">[FIXTURE DRAFT: ${f.title}]</h2>
+            <p style="margin-top:12px;color:#6272a4;">${f.description}</p>
+            <p style="margin-top:24px;font-size:12px;color:#555c70;">Laboratory bench ready for implementation.</p>
+          </body>
+        `;
+      } else {
+        stage.removeAttribute('srcdoc');
+        stage.src = f.path;
+      }
+    }
+
+    reloadBtn.onclick = () => {
+      if (stage.src) stage.contentWindow?.location.reload();
+    };
+
+    // Boot on first active fixture
+    const initial = FIXTURES.find(f => f.status === 'active') || FIXTURES[0];
+    if (initial) selectFixture(initial);
+  </script>
+</body>
+</html>
