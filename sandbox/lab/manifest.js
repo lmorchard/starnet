@@ -7,7 +7,7 @@ export const FIXTURES = [
     title: '01. Tether & Foothold Incursion',
     category: 'core',
     description: 'Qix-style territorial infiltration, spatial trace burndown, node-dwelling ICE, and two-handed hold/alt-fire controls.',
-    path: './fixtures/01-tether-foothold/index.html',
+    path: '/sandbox/lab/fixtures/01-tether-foothold/',
     status: 'active',
     spec: '../../docs/dev-sessions/2026-12-03-0005-tether-foothold-redesign/spec.md'
   },
