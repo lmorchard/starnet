@@ -63,7 +63,7 @@ Drawing from Edwin Abbott's *Flatland*:
 ## 3. Working Sandbox Spike
 
 A clean, self-contained prototype was implemented in the workspace:
-`projects/starnet/sandbox/tether-prototype/`
+`projects/starnet/sandbox/lab/fixtures/01-tether-foothold/` (browsable via the lab runner at `sandbox/lab/`)
 - `index.html`: Vector CRT display pane + parallel TUI Decker console.
 - `prototype.js`: 2D Canvas vector renderer (phosphene bloom, CRT scanlines, dynamic glyphs) + simulation state + command parser.
 - `README.md`: Architecture notes for the sandbox.

@@ -1,15 +1,5 @@
-# STARNET LAB // Fixture Manifest
-# Lists isolated spikes, mechanics experiments, and set-piece prototypes.
-
-export interface LabFixture {
-  id: string;
-  title: string;
-  category: 'core' | 'set-pieces' | 'visuals' | 'legacy';
-  description: string;
-  path: string;
-  status: 'active' | 'draft' | 'archived';
-  spec?: string;
-}
+// STARNET LAB // Fixture Manifest
+// Lists isolated spikes, mechanics experiments, and set-piece prototypes.
 
 export const FIXTURES = [
   {
@@ -17,7 +7,7 @@ export const FIXTURES = [
     title: '01. Tether & Foothold Incursion',
     category: 'core',
     description: 'Qix-style territorial infiltration, spatial trace burndown, node-dwelling ICE, and two-handed hold/alt-fire controls.',
-    path: '../tether-prototype/index.html',
+    path: './fixtures/01-tether-foothold/index.html',
     status: 'active',
     spec: '../../docs/dev-sessions/2026-12-03-0005-tether-foothold-redesign/spec.md'
   },
