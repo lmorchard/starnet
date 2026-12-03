@@ -270,7 +270,8 @@
         `;
       } else {
         stage.removeAttribute('srcdoc');
-        stage.src = f.path;
+        // Ensure path resolves relative to current page location
+        stage.src = new URL(f.path, window.location.href).href;
       }
     }
 
