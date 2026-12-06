@@ -1,5 +1,15 @@
 // STARNET LAB // Fixture Manifest
 // Lists isolated spikes, mechanics experiments, and set-piece prototypes.
+//
+// Optional `cost` block on each fixture — a multi-axis difficulty annotation
+// (see docs/codex/scene-costing.md). Guesstimates at this stage; refined later
+// against bot/census measurements. Axes 0..3 (low..high):
+//   reward    — payout value (credits, ammo, route access)
+//   demand    — resources spent (ammo, heat, exposure time)
+//   pressure  — time/clock pressure under which the scene is played
+//   risk      — likelihood of detection / ICE contact
+//   cognitive — how much thinking the scene demands
+//   gate      — how hard it gates forward progress (0 = optional, 3 = chokepoint)
 
 export const FIXTURES = [
   {
@@ -9,6 +19,7 @@ export const FIXTURES = [
     description: 'Qix-style territorial infiltration, spatial trace burndown, node-dwelling ICE, and two-handed hold/alt-fire controls.',
     path: '/sandbox/lab/fixtures/01-tether-foothold/',
     status: 'active',
+    cost: { reward: 2, demand: 1, pressure: 2, risk: 2, cognitive: 1, gate: 2 },
     spec: '../../docs/dev-sessions/2026-12-03-0005-tether-foothold-redesign/spec.md'
   },
   {
@@ -17,7 +28,8 @@ export const FIXTURES = [
     category: 'set-pieces',
     description: 'Virtual microservice interlock: revoke cryptographic leases or corrupt nonce pipelines to trigger emergency fail-open bypass.',
     path: '#',
-    status: 'draft'
+    status: 'draft',
+    cost: { reward: 1, demand: 1, pressure: 1, risk: 2, cognitive: 3, gate: 3 }
   },
   {
     id: 'packet-sniffer',
@@ -25,7 +37,8 @@ export const FIXTURES = [
     category: 'core',
     description: 'Visual data frames sliding across conduits paired with a TUI Wireshark frame inspector and replay attack vector.',
     path: '#',
-    status: 'draft'
+    status: 'draft',
+    cost: { reward: 1, demand: 0, pressure: 1, risk: 1, cognitive: 2, gate: 0 }
   },
   {
     id: 'mycelial-overlay',
