@@ -41,8 +41,18 @@ export const FIXTURES = [
     cost: { reward: 1, demand: 0, pressure: 1, risk: 1, cognitive: 2, gate: 0 }
   },
   {
+    id: 'enclosure-contention',
+    title: '04. Enclosure Contention (Sweeper ICE)',
+    category: 'set-pieces',
+    description: 'Node-contention model + the Sweeper ICE: one lodged enclosure casting a tendril that cycles fixed paths through its subnet. Thread a foothold past the sweep.',
+    path: '/sandbox/lab/fixtures/04-enclosure-contention/',
+    status: 'active',
+    cost: { reward: 2, demand: 1, pressure: 2, risk: 3, cognitive: 2, gate: 3 },
+    spec: '../../docs/codex/ice-taxonomy.md'
+  },
+  {
     id: 'mycelial-overlay',
-    title: '04. Mycelial Hyphae Shunt',
+    title: '05. Mycelial Hyphae Shunt',
     category: 'visuals',
     description: 'Bioluminescent vascular fungal overlay on the corporate silicon substrate; hyphal damage and scuttle amputation.',
     path: '#',

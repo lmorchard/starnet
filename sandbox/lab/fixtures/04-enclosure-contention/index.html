@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base href="/sandbox/lab/fixtures/04-enclosure-contention/">
+  <title>STARNET // Enclosure Contention</title>
+  <style>
+    :root {
+      --bg: #07070a;
+      --term-bg: #0d0d14;
+      --cyan: #00e5ff;
+      --green: #00ff66;
+      --amber: #ffb700;
+      --red: #ff2255;
+      --magenta: #ff00aa;
+      --violet: #a06bff;
+      --dim: #252836;
+      --text: #c8d1e0;
+      --font-mono: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+    #display-pane {
+      flex: 1 1 65%;
+      position: relative;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, #0e111a 0%, #050608 100%);
+      border-right: 1px solid var(--dim);
+      overflow: hidden;
+    }
+    canvas#crt { width: 100%; height: 100%; display: block; }
+    .scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.35) 50%),
+                  radial-gradient(circle, transparent 60%, rgba(0,0,0,0.7) 100%);
+      background-size: 100% 3px, 100% 100%;
+    }
+    #terminal-pane {
+      flex: 0 0 35%;
+      min-width: 380px;
+      height: 100%;
+      background: var(--term-bg);
+      display: flex;
+      flex-direction: column;
+    }
+    #hud {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--dim);
+      background: rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .status-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1px solid var(--green);
+      color: var(--green);
+      letter-spacing: 1px;
+    }
+    .status-badge.alert {
+      border-color: var(--red);
+      color: var(--red);
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    #log-stream {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .log-line { line-height: 1.45; word-break: break-word; }
+    .log-line.system { color: #6272a4; }
+    .log-line.action { color: var(--cyan); }
+    .log-line.success { color: var(--green); }
+    .log-line.warn { color: var(--amber); }
+    .log-line.danger { color: var(--red); font-weight: bold; }
+    .log-line.ice { color: var(--violet); }
+    #input-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--dim);
+      background: #0a0b10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #prompt { color: var(--cyan); font-weight: bold; }
+    #cli {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .help-hint {
+      padding: 6px 16px;
+      font-size: 11px;
+      color: #555c70;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: #07070a;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="display-pane">
+    <canvas id="crt"></canvas>
+    <div class="scanlines"></div>
+  </div>
+
+  <div id="terminal-pane">
+    <div id="hud">
+      <div>
+        <span style="color:#6272a4;">DECK:</span>
+        <span id="deck-status" style="color:var(--cyan);">TETHER-RIG // LINKED</span>
+      </div>
+      <div id="alert-badge" class="status-badge">STEALTH</div>
+    </div>
+
+    <div id="log-stream"></div>
+
+    <div class="help-hint">
+      CMD: <b>tether &lt;id&gt;</b> | <b>foothold</b> | <b>sever</b> | <b>sever-tendril</b> | <b>status</b>
+    </div>
+
+    <div id="input-bar">
+      <span id="prompt">&gt;</span>
+      <input type="text" id="cli" autofocus autocomplete="off" spellcheck="false" placeholder="type a command...">
+    </div>
+  </div>
+
+  <script type="module" src="./prototype.js"></script>
+</body>
+</html>
